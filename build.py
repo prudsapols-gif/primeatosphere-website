@@ -12,14 +12,14 @@ DIST = os.path.join(os.path.dirname(__file__), "docs")
 
 NAV = [("products/", "ผลิตภัณฑ์", "Products"),
        ("solutions/", "โซลูชัน", "Solutions"),
-       ("3m-novec-replacement/", "ทดแทน 3M Novec™", "3M Novec™ Guide"),
+       ("replacement/", "สารทดแทน", "Replacement"),
        ("about/", "เกี่ยวกับเรา", "About"),
        ("contact/", "ติดต่อ", "Contact")]
 
 # path, title, description, eyebrow (th,en), heading (th,en), partials
 PAGES = [
     ("", "Prime Atosphere | Thermal Management Solutions ประเทศไทย",
-     "สารทำความเย็น ของไหลระบายความร้อน และสารทำความสะอาดระบบ จาก Climalife, Inventec และ AGC พร้อมทีมที่ปรึกษา ทางเลือกแทน 3M Novec™",
+     "สารทำความเย็น ของไหลระบายความร้อน และสารทำความสะอาดระบบ จาก Climalife, Inventec และ AGC พร้อมทีมที่ปรึกษาและสารทดแทน (Replacement)",
      None, None, ["hero", "trust", "products-overview", "why", "partners", "cta"]),
     ("products/", "ผลิตภัณฑ์ | สารทำความเย็น ของไหลระบายความร้อน สารทำความสะอาด | Prime Atosphere",
      "THERMASOLV, PROMOSOLV NEO B2, สารทำความเย็น Climalife, AGC AMOLEA™ และ ASAHIKLIN™ สำหรับอุตสาหกรรมไทย",
@@ -29,19 +29,19 @@ PAGES = [
      ("ผลิตภัณฑ์", "Products"), ("ผลิตภัณฑ์เคมีสำหรับระบบน้ำอุตสาหกรรม", "Industrial water treatment chemicals"), ["wt-category", "cta"]),
     ("water-treatment/anti-scale-for-cooling-tower/", "Anti Scale for Cooling Tower สารควบคุมตะกรันหอหล่อเย็น | Prime Atosphere",
      "Anti Scale for Cooling Tower สารควบคุมตะกรันสำหรับระบบน้ำหอหล่อเย็น (HEDP) บรรจุ 20 กก. พร้อม SDS ไทย–อังกฤษ",
-     None, None, ["wt-anti-scale-for-cooling-tower", "cta"]),
+     None, None, ["wt-anti-scale-for-cooling-tower", "wt-more-anti-scale-for-cooling-tower", "cta"]),
     ("water-treatment/biocide-for-cooling/", "Biocide for Cooling สารควบคุมจุลินทรีย์ระบบน้ำหล่อเย็น | Prime Atosphere",
      "Biocide for Cooling สารควบคุมจุลินทรีย์สำหรับระบบน้ำหล่อเย็น บรรจุ 20 กก. พร้อม SDS ไทย–อังกฤษ",
-     None, None, ["wt-biocide-for-cooling", "cta"]),
+     None, None, ["wt-biocide-for-cooling", "wt-more-biocide-for-cooling", "cta"]),
     ("water-treatment/sodium-hypochlorite-10/", "Sodium Hypochlorite 10% (NaOCl) | Prime Atosphere",
      "Sodium Hypochlorite 10% (NaOCl) Available chlorine ขั้นต่ำ 10% บรรจุ 20 กก. พร้อม SDS ไทย–อังกฤษ",
-     None, None, ["wt-sodium-hypochlorite-10", "cta"]),
+     None, None, ["wt-sodium-hypochlorite-10", "wt-more-sodium-hypochlorite-10", "cta"]),
     ("solutions/", "โซลูชันตามอุตสาหกรรม | HVAC-R โรงงาน โฟม ดาต้าเซ็นเตอร์ | Prime Atosphere",
      "โซลูชันการจัดการความร้อนสำหรับโรงงาน ช่างแอร์และชิลเลอร์ ผู้ผลิตโฟม และดาต้าเซ็นเตอร์",
      ("โซลูชัน", "Solutions"), ("โซลูชันตามกลุ่มลูกค้า", "Solutions by industry"), ["solutions", "cta"]),
-    ("3m-novec-replacement/", "สารทดแทน 3M Novec™ 649, 7100, 7200, 7300, 7500, 73DE | Prime Atosphere",
-     "3M Novec™ เลิกผลิตแล้ว ตารางเทียบสารทดแทน THERMASOLV และ PROMOSOLV NEO B2 จาก Inventec",
-     ("คู่มือทดแทน", "Replacement guide"), ("สารทดแทน 3M Novec™", "3M Novec™ replacements"), ["novec-table", "novec-faq", "cta"]),
+    ("replacement/", "สารทดแทน (Replacement) | THERMASOLV, PROMOSOLV NEO B2 | Prime Atosphere",
+     "สารทดแทนสำหรับของไหลระบายความร้อนและงานล้างชิ้นงาน THERMASOLV 7 เกรด และ PROMOSOLV NEO B2 จาก Inventec พร้อมตารางเทียบสารเดิม",
+     ("หมวดสินค้า", "Category"), ("สารทดแทน (Replacement)", "Replacement"), ["replacement", "cta"]),
     ("about/", "เกี่ยวกับเรา | Prime Atosphere",
      "Prime Atosphere ก่อตั้งปี 2567 ที่ปรึกษาและตัวแทนจำหน่ายสารทำความเย็นและเคมีภัณฑ์ระบายความร้อน คลังสินค้าบางปู สมุทรปราการ",
      ("เกี่ยวกับเรา", "About"), ("เกี่ยวกับ Prime Atosphere", "About Prime Atosphere"), ["about", "partners"]),
@@ -143,6 +143,9 @@ def main():
     urls = "\n".join(f"  <url><loc>{SITE}/{p[0]}</loc></url>" for p in PAGES)
     with open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
+    # old 3M Novec page now lives under Replacement; keep the old link working
+    os.makedirs(os.path.join(DIST, "3m-novec-replacement"), exist_ok=True)
+    shutil.copy(os.path.join(SRC, "redirect-novec.html"), os.path.join(DIST, "3m-novec-replacement/index.html"))
     open(os.path.join(DIST, ".nojekyll"), "w").close()
     with open(os.path.join(DIST, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
