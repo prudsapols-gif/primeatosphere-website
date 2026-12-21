@@ -7,6 +7,8 @@ Output goes to ./docs (GitHub Pages publishes this folder).
 import os, json, shutil
 
 SITE = "https://www.primeatosphere.com"
+# Web3Forms access key (public by design: it can only send to BD@primeatosphere.com). Empty = fall back to mailto.
+WEB3FORMS_KEY = ""
 SRC = os.path.join(os.path.dirname(__file__), "src")
 DIST = os.path.join(os.path.dirname(__file__), "docs")
 
@@ -36,6 +38,9 @@ PAGES = [
     ("water-treatment/sodium-hypochlorite-10/", "Sodium Hypochlorite 10% (NaOCl) | Prime Atosphere",
      "Sodium Hypochlorite 10% (NaOCl) Available chlorine ขั้นต่ำ 10% บรรจุ 20 กก. พร้อม SDS ไทย–อังกฤษ",
      None, None, ["wt-sodium-hypochlorite-10", "wt-more-sodium-hypochlorite-10", "cta"]),
+    ("heat-reduction/", "ลดความร้อนอาคารและดูแลตู้ไฟ | สีสะท้อนความร้อน ฉนวน ชุดล้างตู้ไฟ | Prime Atosphere",
+     "สีลดอุณหภูมิ ฉนวนกันความร้อน และชุดล้างตู้ไฟ ลดโหลดความร้อนก่อนเลือกน้ำยาและเครื่อง สำรวจหน้างานโดยทีม Prime Atosphere",
+     ("หมวดสินค้าใหม่", "New category"), ("ลดความร้อนและดูแลระบบ", "Heat reduction & maintenance"), ["heat-reduction", "cta"]),
     ("solutions/", "โซลูชันตามอุตสาหกรรม | HVAC-R โรงงาน โฟม ดาต้าเซ็นเตอร์ | Prime Atosphere",
      "โซลูชันการจัดการความร้อนสำหรับโรงงาน ช่างแอร์และชิลเลอร์ ผู้ผลิตโฟม และดาต้าเซ็นเตอร์",
      ("โซลูชัน", "Solutions"), ("โซลูชันตามกลุ่มลูกค้า", "Solutions by industry"), ["solutions", "cta"]),
@@ -73,7 +78,7 @@ def render(path, title, desc, eyebrow, heading, parts):
         body += (f'<section class="hero" style="padding:0"><div class="wrap" style="padding-top:64px;padding-bottom:64px">'
                  f'<div class="eyebrow">{bi(*eyebrow)}</div><h1>{bi(*heading)}</h1></div></section>\n')
     body += "\n".join(read(f"partials/{p}.html") for p in parts)
-    body = body.replace("{{root}}", root)
+    body = body.replace("{{root}}", root).replace("{{web3forms_key}}", WEB3FORMS_KEY)
     return f'''<!doctype html>
 <html lang="th" data-lang="th">
 <head>
