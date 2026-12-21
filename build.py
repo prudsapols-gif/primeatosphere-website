@@ -8,7 +8,7 @@ import os, json, shutil
 
 SITE = "https://www.primeatosphere.com"
 # Web3Forms access key (public by design: it can only send to BD@primeatosphere.com). Empty = fall back to mailto.
-WEB3FORMS_KEY = ""
+WEB3FORMS_KEY = "80408040-7458-4b3e-b469-27026ce65564"
 SRC = os.path.join(os.path.dirname(__file__), "src")
 DIST = os.path.join(os.path.dirname(__file__), "docs")
 
