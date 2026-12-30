@@ -90,7 +90,7 @@ tr:last-child td{border-bottom:0}
 .why h3{margin:0 0 4px;font-size:17px;font-weight:600} .why p{margin:0;color:var(--muted);font-size:15px}
 /* partners */
 .partners{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.partners div{border:1px dashed var(--line);border-radius:14px;padding:26px 12px;text-align:center;font-family:Poppins;font-weight:600;font-size:20px;color:var(--navy);background:var(--card)}
+.partners div{display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:14px;padding:26px 12px;text-align:center;font-family:Poppins;font-weight:600;font-size:20px;color:var(--navy);background:var(--card)}
 :root[data-theme="dark"] .partners div{color:#fff}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .partners div{color:#fff}}
 .partners small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:4px;font-family:inherit}
